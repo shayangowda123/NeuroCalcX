@@ -1,36 +1,5 @@
-# Python
+venv/
+.env
 __pycache__/
 *.pyc
-*.pyo
-*.pyd
-
-# Virtual Environment
-venv/
-env/
-
-# Streamlit
-.streamlit/
-
-# VS Code
-.vscode/
-
-# Jupyter
-.ipynb_checkpoints/
-
-# OS Files
-.DS_Store
-Thumbs.db
-
-# Secrets
-.env
-secrets.toml
-
-# ML Models
-*.h5
-*.pt
-*.pth
-*.ckpt
-
-# Temporary
-temp/
-cache/
+.streamlit/secrets.toml

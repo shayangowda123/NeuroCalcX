@@ -35,6 +35,26 @@ from modules.emi import emi_calc
 from modules.percentage import percentage_calc
 from modules.finance import budget_planner
 
+# ORIGINAL ENGINES
+
+from ml_engine import predict_future
+from personality_engine import detect_personality
+from scenario_engine import financial_twin_simulation
+from report_engine import generate_ai_report
+
+# ADVANCED AI ENGINES
+from ai.scoring import calculate_financial_score
+from ai.recommendation import generate_recommendations
+from ai.forecasting import predict_future_savings
+from ai.ml_model import predict_risk
+from ai.report_generator import generate_pdf_report
+from ai.parser import extract_financial_data
+
+
+from database.storage import (
+    save_history,
+    get_history
+)
 # ---------------------------------------
 # PAGE CONFIG
 # ---------------------------------------
@@ -57,7 +77,7 @@ client = OpenAI(
 )
 
 # ---------------------------------------
-# UI
+# UI STYLING
 # ---------------------------------------
 
 st.markdown("""
@@ -148,7 +168,7 @@ with st.sidebar:
     )
 
 # ---------------------------------------
-# HERO
+# HERO SECTION
 # ---------------------------------------
 
 st.markdown("""
@@ -164,254 +184,335 @@ st.markdown("""
 
 if selected == "AI Assistant":
 
+    st.subheader("Ask NeuroCalc X")
+
     user_input = st.text_input(
-        "Ask NeuroCalc X",
-        placeholder="Salary 50000 Rent 12000 Food 5000 Travel 3000"
+        "Enter financial query",
+        placeholder="Salary 80000 Rent 25000 Food 10000 Travel 5000"
     )
 
-    col1, col2, col3 = st.columns(3)
+    # ---------------------------------------
+    # AI EXECUTIVE ANALYSIS
+    # ---------------------------------------
 
-    with col1:
-        st.markdown("""
-        <div class="metric-card">
-        <h2>AI Reasoning</h2>
-        <p>ACTIVE</p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with col2:
-        st.markdown("""
-        <div class="metric-card">
-        <h2>ML Fraud AI</h2>
-        <p>RUNNING</p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with col3:
-        st.markdown("""
-        <div class="metric-card">
-        <h2>Forecast Engine</h2>
-        <p>ONLINE</p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    if st.button("Analyze with NeuroCalc X"):
-
-        intent = detect_intent(user_input)
-
-        result = ""
+    if user_input:
 
         # ---------------------------------------
-        # BUDGET AI
+        # EXTRACT FINANCIAL DATA
         # ---------------------------------------
 
-        if intent == "budget":
+        result = extract_financial_data(user_input)
 
-            data = budget_planner(user_input)
+        salary = result.get("salary", 0)
 
-            if data:
+        expenses = result.get("expenses", {})
 
-                forecast = financial_forecast(
-                    data["savings"]
-                )
+        total_expenses = result.get("total_expenses", 0)
 
-                result = f"""
-Financial Score: {data['score']}/100
-
-Risk Level: {data['risk']}
-
-Monthly Savings: ₹{data['savings']:,.0f}
-"""
-
-                st.markdown(f"""
-                <div class="ai-card">
-                <h1>AI Budget Analysis</h1>
-
-                <p><b>Salary:</b> ₹{data['salary']:,.0f}</p>
-
-                <p><b>Total Expenses:</b> ₹{data['total_expense']:,.0f}</p>
-
-                <p><b>Savings:</b> ₹{data['savings']:,.0f}</p>
-
-                <p><b>Financial Score:</b> {data['score']}/100</p>
-
-                <p><b>Risk Level:</b> {data['risk']}</p>
-
-                </div>
-                """, unsafe_allow_html=True)
-
-                # ---------------------------------------
-                # PIE CHART
-                # ---------------------------------------
-
-                expense_df = pd.DataFrame({
-                    "Category": [
-                        "Rent",
-                        "Food",
-                        "Travel"
-                    ][:len(data["expenses"])],
-
-                    "Amount": data["expenses"]
-                })
-
-                pie_fig = px.pie(
-                    expense_df,
-                    names="Category",
-                    values="Amount",
-                    title="Expense Distribution"
-                )
-
-                st.plotly_chart(
-                    pie_fig,
-                    width="stretch"
-                )
-
-                # ---------------------------------------
-                # FORECAST GRAPH
-                # ---------------------------------------
-
-                forecast_df = pd.DataFrame({
-                    "Months": [
-                        "3 Months",
-                        "6 Months",
-                        "12 Months"
-                    ],
-
-                    "Projected Savings": [
-                        forecast["3_months"],
-                        forecast["6_months"],
-                        forecast["12_months"]
-                    ]
-                })
-
-                line_fig = px.line(
-                    forecast_df,
-                    x="Months",
-                    y="Projected Savings",
-                    title="AI Savings Forecast"
-                )
-
-                st.plotly_chart(
-                    line_fig,
-                    width="stretch"
-                )
-                                # ---------------------------------------
-                # RISK TIMELINE
-                # ---------------------------------------
-
-                risk_data = financial_risk_timeline(
-                    data["savings"]
-                )
-
-                risk_df = pd.DataFrame(risk_data)
-
-                risk_fig = px.area(
-                    risk_df,
-                    x="Month",
-                    y="Projected Savings",
-                    title="AI Financial Risk Timeline"
-                )
-
-                st.plotly_chart(
-                    risk_fig,
-                    width="stretch"
-                )
-
-
-
-                # ---------------------------------------
-                # FORECAST INSIGHTS
-                # ---------------------------------------
-
-                st.subheader("AI Forecast Insights")
-
-                for insight in forecast["insights"]:
-
-                    st.markdown(f"""
-                    <div class="insight-card">
-                    {insight}
-                    </div>
-                    """, unsafe_allow_html=True)
-
-                # ---------------------------------------
-                # RECOMMENDATIONS
-                # ---------------------------------------
-
-                st.subheader("AI Recommendations")
-
-                for rec in data["recommendations"]:
-
-                    st.markdown(f"""
-                    <div class="insight-card">
-                    {rec}
-                    </div>
-                    """, unsafe_allow_html=True)
+        savings = result.get("savings", 0)
 
         # ---------------------------------------
-        # GENERAL AI
+        # PREDICTION ENGINE
         # ---------------------------------------
 
-        else:
-
-            with open("prompt.txt", "r", encoding="utf-8") as file:
-                system_prompt = file.read()
-
-            response = client.chat.completions.create(
-                model="mistralai/mistral-7b-instruct:free",
-                messages=[
-                    {
-                        "role": "system",
-                        "content": system_prompt
-                    },
-                    {
-                        "role": "user",
-                        "content": user_input
-                    }
-                ]
-            )
-
-            result = response.choices[0].message.content
-
-            st.markdown(f"""
-            <div class="ai-card">
-            <h1>AI Response</h1>
-            <p>{result}</p>
-            </div>
-            """, unsafe_allow_html=True)
-
-        # ---------------------------------------
-        # FRAUD DETECTION
-        # ---------------------------------------
-
-        fraud = detect_fraud(user_input)
-
-        if fraud:
-            st.error(fraud)
-
-        # ---------------------------------------
-        # AI INSIGHTS
-        # ---------------------------------------
-
-        insights = generate_ai_insights(
-            user_input,
-            result
+        prediction = predict_future(
+            salary,
+            total_expenses
         )
 
-        st.subheader("AI Insights")
+        # ---------------------------------------
+        # AI FINANCIAL SCORE
+        # ---------------------------------------
 
-        for insight in insights:
+        score, risk = calculate_financial_score(
+            salary,
+            total_expenses,
+            savings
+        )
 
-            st.markdown(f"""
-            <div class="insight-card">
-            {insight}
-            </div>
-            """, unsafe_allow_html=True)
+        # ---------------------------------------
+        # ML RISK PREDICTION
+        # ---------------------------------------
+
+        ml_risk = predict_risk(
+            salary,
+            total_expenses,
+            savings
+        )
+
+        # ---------------------------------------
+        # PERSONALITY DETECTION
+        # ---------------------------------------
+        if salary > 0:
+            personality = detect_personality(
+            salary,
+            savings
+)
+        else:
+            personality = "Insufficient Data"    
+
+        # ---------------------------------------
+        # AI RECOMMENDATIONS
+        # ---------------------------------------
+
+        recommendations = generate_recommendations(
+            score,
+            ml_risk,
+            savings
+        )
+
+        # ---------------------------------------
+        # FUTURE SAVINGS PREDICTION
+        # ---------------------------------------
+
+        months, predictions = predict_future_savings(
+            savings
+        )
+
+        # ---------------------------------------
+        # DIGITAL TWIN SIMULATION
+        # ---------------------------------------
+
+        scenarios = financial_twin_simulation(
+            salary,
+            expenses
+        )
 
         # ---------------------------------------
         # SAVE MEMORY
         # ---------------------------------------
 
-        save_memory(user_input, result)
+        try:
+            save_memory(
+                user_input,
+                f"Score: {score}, Risk: {risk}"
+            )
+        except:
+            pass
+
+        # ---------------------------------------
+        # MAIN AI CARD
+        # ---------------------------------------
+
+        st.markdown(f"""
+        <div class="ai-card">
+
+        <h1>AI Executive Analysis</h1>
+
+        <p><b>Salary:</b> ₹{salary:,.0f}</p>
+
+        <p><b>Total Expenses:</b> ₹{total_expenses:,.0f}</p>
+
+        <p><b>Savings:</b> ₹{savings:,.0f}</p>
+
+        <p><b>Predicted Future Savings:</b>
+        ₹{prediction['future_savings']:,.0f}</p>
+
+        <p><b>Financial Score:</b> {score}/100</p>
+
+        <p><b>Risk Level:</b> {risk}</p>
+
+        <p><b>ML Risk Prediction:</b> {ml_risk}</p>
+
+        <p><b>Financial Personality:</b> {personality}</p>
+
+        </div>
+        """, unsafe_allow_html=True)
+
+        # ---------------------------------------
+        # AI FINANCIAL TWIN
+        # ---------------------------------------
+
+        st.markdown(f"""
+        <div class="ai-card">
+
+        <h2>AI Financial Twin Simulation</h2>
+
+        <h3>Job Loss Survival Analysis</h3>
+
+        <p>
+        AI predicts user can survive approximately
+        <b>{scenarios['job_loss']['survival_months']} months</b>
+        without income.
+        </p>
+
+        <h3>Inflation Impact Analysis</h3>
+
+        <p>
+        Projected monthly expense after inflation:
+        <b>₹{scenarios['inflation']['new_expense']:,.0f}</b>
+        </p>
+
+        <p>
+        Remaining estimated savings:
+        <b>₹{scenarios['inflation']['remaining_savings']:,.0f}</b>
+        </p>
+
+        </div>
+        """, unsafe_allow_html=True)
+
+        # ---------------------------------------
+        # EXPENSE PIE CHART
+        # ---------------------------------------
+
+        if expenses:
+
+            categories = list(expenses.keys())
+            amounts = list(expenses.values())
+
+            expense_df = pd.DataFrame({
+                "Category": categories,
+                "Amount": amounts
+            })
+
+            pie_fig = px.pie(
+                expense_df,
+                names="Category",
+                values="Amount",
+                title="AI Expense Distribution"
+            )
+
+            st.plotly_chart(
+                pie_fig,
+                width="stretch"
+            )
+
+        # ---------------------------------------
+        # AI SAVINGS FORECAST
+        # ---------------------------------------
+
+        forecast_df = pd.DataFrame({
+            "Months": months,
+            "Savings": predictions
+        })
+
+        forecast_fig = px.line(
+            forecast_df,
+            x="Months",
+            y="Savings",
+            title="AI Savings Forecast"
+        )
+
+        st.plotly_chart(
+            forecast_fig,
+            width="stretch"
+        )            
+
+
+        # ---------------------------------------
+
+
+        # ---------------------------------------
+        # AI RECOMMENDATIONS
+        # ---------------------------------------
+
+        st.subheader("AI Recommendations")
+
+        dynamic_recommendations = []
+
+        if savings < salary * 0.2:
+            dynamic_recommendations.append(
+                "AI detected low savings ratio. Reduce lifestyle expenses."
+            )
+
+        if total_expenses > salary * 0.7:
+            dynamic_recommendations.append(
+                "Expense ratio exceeds safe financial threshold."
+            )
+
+        if personality == "Aggressive Saver":
+            dynamic_recommendations.append(
+                "Excellent savings discipline detected."
+            )
+
+        if personality == "Debt Risk User":
+            dynamic_recommendations.append(
+                "AI recommends emergency fund stabilization."
+            )
+
+        # AI ENGINE RECOMMENDATIONS
+
+        for rec in recommendations:
+            dynamic_recommendations.append(rec)
+
+        # REMOVE DUPLICATES
+
+        dynamic_recommendations = list(
+            set(dynamic_recommendations)
+        )
+
+        # DISPLAY
+
+        for rec in dynamic_recommendations:
+
+            st.markdown(f"""
+            <div class="insight-card">
+            ✅ {rec}
+            </div>
+            """, unsafe_allow_html=True)
+
+
+        # ---------------------------------------
+        # UNIFIED AI REPORT
+        # ---------------------------------------
+
+        report_data = {
+            "Salary": salary,
+            "Expenses": total_expenses,
+            "Savings": savings,
+            "Financial Score": score,
+            "Risk": ml_risk,
+            "Personality": personality,
+            "Recommendations": dynamic_recommendations
+        }
+
+        report_path = generate_pdf_report(
+            report_data
+        )
+
+        with open(report_path, "rb") as file:
+
+            st.download_button(
+                "Download AI Executive Report",
+                file,
+                file_name="NeuroCalcX_Report.pdf"
+            )            
+
+        # ---------------------------------------
+  
+
+        # ---------------------------------------
+        # AI METRIC CARDS
+        # ---------------------------------------
+
+        col1, col2, col3 = st.columns(3)
+
+        with col1:
+
+            st.markdown("""
+            <div class="metric-card">
+            <h2>AI Reasoning</h2>
+            <p>ACTIVE</p>
+            </div>
+            """, unsafe_allow_html=True)
+
+        with col2:
+
+            st.markdown("""
+            <div class="metric-card">
+            <h2>ML Fraud AI</h2>
+            <p>RUNNING</p>
+            </div>
+            """, unsafe_allow_html=True)
+
+        with col3:
+
+            st.markdown("""
+            <div class="metric-card">
+            <h2>Forecast Engine</h2>
+            <p>ONLINE</p>
+            </div>
+            """, unsafe_allow_html=True)
 
 # ---------------------------------------
 # FORECASTING PAGE
@@ -486,6 +587,12 @@ elif selected == "Analytics":
             width="stretch"
         )
 
+    else:
+
+        st.info("No analytics data available.")
+
+    
+
 # ---------------------------------------
 # HISTORY
 # ---------------------------------------
@@ -508,6 +615,10 @@ elif selected == "History":
 
             st.divider()
 
+    else:
+
+        st.info("No history available.")
+
 # ---------------------------------------
 # REPORTS
 # ---------------------------------------
@@ -516,30 +627,16 @@ elif selected == "Reports":
 
     st.subheader("Generate AI Reports")
 
-    history = load_memory()
+    st.subheader("AI Reports Center")
 
-    if history:
+    st.info(
+        "Generate reports directly from AI Assistant after analysis."
+    )
 
-        latest = history[-1]
 
-        if st.button("Generate PDF Report"):
-
-            pdf_path = generate_pdf(
-                latest["query"],
-                latest["result"]
-            )
-
-            with open(pdf_path, "rb") as file:
-
-                st.download_button(
-                    label="Download AI Report",
-                    data=file,
-                    file_name="NeuroCalcX_Report.pdf",
-                    mime="application/pdf"
-                )
 
 # ---------------------------------------
-# ABOUT
+# ABOUT PAGE
 # ---------------------------------------
 
 elif selected == "About":
@@ -561,5 +658,19 @@ AI Cognitive Financial Intelligence Platform
 - Conversational memory
 - AI-generated insights
 - Interactive visualization
+- AI Financial Twin
+- ML Risk Analysis
+- Behavioral Finance Intelligence
+- Executive AI Reporting
+
+## Built With
+
+- Streamlit
+- Python
+- Plotly
+- OpenAI
+- Machine Learning
+- NLP Engines
+- Forecasting Systems
 
     """)

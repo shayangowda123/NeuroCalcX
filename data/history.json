@@ -50,5 +50,37 @@
     {
         "query": "Salary 80000 Rent 25000 Food 10000 Travel 5000",
         "result": "\nFinancial Score: 50/100\n\nRisk Level: HIGH\n\nMonthly Savings: \u20b940,000\n"
+    },
+    {
+        "query": "Salary 80000 Rent 25000 Food 10000 Travel 5000",
+        "result": "\nFinancial Score: 50/100\n\nRisk Level: HIGH\n\nMonthly Savings: \u20b940,000\n"
+    },
+    {
+        "query": "calculate emi for 10 lakhs",
+        "result": "Score: 0, Risk: HIGH"
+    },
+    {
+        "query": "salary 38000 rent 16000 hospital 3000 travel 2000",
+        "result": "Score: 100, Risk: LOW"
+    },
+    {
+        "query": "salary 60000 rent 17000 gym 4000 extra 2500 school 10000",
+        "result": "Score: 100, Risk: LOW"
+    },
+    {
+        "query": "salary 60000 rent 17000 gym 4000 extra 2500 school 10000",
+        "result": "Score: 100, Risk: LOW"
+    },
+    {
+        "query": "Salary 50000 Rent 12000 Food 5000 Travel 3000",
+        "result": "Score: 100, Risk: LOW"
+    },
+    {
+        "query": "10 plus 10",
+        "result": "Score: 0, Risk: HIGH"
+    },
+    {
+        "query": "salary 60000 rent 17000 gym 4000 extra 2500 school 10000",
+        "result": "Score: 100, Risk: LOW"
     }
 ]
