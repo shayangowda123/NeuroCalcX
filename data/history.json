@@ -1,0 +1,54 @@
+[
+    {
+        "query": "calculate emi for 10 lakhs",
+        "result": "Invalid EMI input"
+    },
+    {
+        "query": "Calculate EMI for 10 lakh at 8% for 5 years",
+        "result": "\nLoan Amount: \u20b91,000,000\n\nInterest Rate: 8.0%\n\nLoan Duration: 5.0 years\n\nMonthly EMI: \u20b920,276.39\n\nTotal Payment: \u20b91,216,583.66\n\nAI Insight:\nThis EMI is financially manageable if your monthly income exceeds 3x the EMI amount.\n"
+    },
+    {
+        "query": "Calculate EMI for 10 lakh at 8% for 5 years",
+        "result": "\nLoan Amount: \u20b91,000,000\n\nInterest Rate: 8.0%\n\nLoan Duration: 5.0 years\n\nMonthly EMI: \u20b920,276.39\n\nTotal Payment: \u20b91,216,583.66\n\nAI Insight:\nThis EMI is financially manageable if your monthly income exceeds 3x the EMI amount.\n"
+    },
+    {
+        "query": "Calculate EMI for 10 lakh at 8% for 5 years",
+        "result": "\nLoan Amount: \u20b91,000,000\n\nInterest Rate: 8.0%\n\nLoan Duration: 5.0 years\n\nMonthly EMI: \u20b920,276.39\n\nTotal Payment: \u20b91,216,583.66\n\nAI Insight:\nThis EMI is financially manageable if your monthly income exceeds 3x the EMI amount.\n"
+    },
+    {
+        "query": "Calculate EMI for 10 lakh at 8% for 5 years",
+        "result": "\nLoan Amount: \u20b91,000,000\n\nInterest Rate: 8.0%\n\nLoan Duration: 5.0 years\n\nMonthly EMI: \u20b920,276.39\n\nTotal Payment: \u20b91,216,583.66\n\nAI Insight:\nThis EMI is financially manageable if your monthly income exceeds 3x the EMI amount.\n"
+    },
+    {
+        "query": "Calculate EMI for 20 lakh at 9% for 15 years",
+        "result": "\nLoan Amount: \u20b92,000,000\n\nInterest Rate: 9.0%\n\nLoan Duration: 15.0 years\n\nMonthly EMI: \u20b920,285.33\n\nTotal Payment: \u20b93,651,359.70\n\nAI Insight:\nThis EMI is financially manageable if your monthly income exceeds 3x the EMI amount.\n"
+    },
+    {
+        "query": "Salary 50000 Rent 12000 Food 5000 Travel 3000",
+        "result": "\nFinancial Health Score: 60/100\n\nRisk Level: MEDIUM\n\nMonthly Savings: \u20b930,000\n"
+    },
+    {
+        "query": "Calculate EMI for 10 lakh at 8% for 5 years",
+        "result": "\nLoan Amount: \u20b91,000,000\n\nInterest Rate: 8.0%\n\nLoan Duration: 5.0 years\n\nMonthly EMI: \u20b920,276.39\n\nTotal Payment: \u20b91,216,583.66\n\nAI Insight:\nThis EMI is financially manageable if your monthly income exceeds 3x the EMI amount.\n"
+    },
+    {
+        "query": "Salary 50000 Rent 12000 Food 5000 Travel 3000",
+        "result": "\nFinancial Health Score: 60/100\n\nRisk Level: MEDIUM\n\nMonthly Savings: \u20b930,000\n"
+    },
+    {
+        "query": "Salary 80000 Rent 25000 Food 10000 Travel 5000",
+        "result": "\nFinancial Score: 50/100\n\nRisk Level: HIGH\n\nMonthly Savings: \u20b940,000\n"
+    },
+    {
+        "query": "Salary 50000 Rent 12000 Food 5000 Travel 3000",
+        "result": "\nFinancial Score: 60/100\n\nRisk Level: MEDIUM\n\nMonthly Savings: \u20b930,000\n"
+    },
+    {
+        "query": "salary 100000 rent 16000 bike 49000",
+        "result": "\nFinancial Score: 35/100\n\nRisk Level: HIGH\n\nMonthly Savings: \u20b935,000\n"
+    },
+    {
+        "query": "Salary 80000 Rent 25000 Food 10000 Travel 5000",
+        "result": "\nFinancial Score: 50/100\n\nRisk Level: HIGH\n\nMonthly Savings: \u20b940,000\n"
+    }
+]
